@@ -1,0 +1,1 @@
+- Keep consent state in one shared module and render its controls app-wide; route consent and rights-request audit writes through append-only, RLS-protected Cloud tables with database-side validation, so every page follows the same privacy rules without introducing a separate server.
