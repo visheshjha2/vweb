@@ -1,9 +1,12 @@
 # Privacy implementation roadmap
+- [x] Disable built-in visitor analytics and click tracking; the setting change succeeded.
 - [ ] Add app-wide explicit-opt-in consent banner, preferences controls, and footer reopening links.
 - [ ] Add privacy policy and rights-request pages with notices and validated submission flows.
 - [ ] Store the user-provided grievance email once in shared privacy settings and display it on both pages.
+- [ ] Apply the owner's response targets (48-hour acknowledgment, 30-day resolution) and verify the statutory-limit wording.
+- [ ] Publish the supplied 12-month retention rules for contact and rights requests, and hashed consent-log retention.
 - [ ] Add privacy request and immutable consent audit tables with server-side validation, grants, and RLS.
 - [ ] Add required notices and consent controls to contact and admin login forms; add admin review of rights requests.
+- [ ] Add a server-side limit of five combined public-form submissions per 15-minute window using only a salted one-way identifier hash; never retain raw IP addresses.
 - [ ] Add focused tests and verify the consent and rights-request flows in the preview.
 - [ ] Run security/build checks and review the final roadmap.
-- [ ] Server-side rate limiting is held pending explicit approval for a best-effort custom implementation.

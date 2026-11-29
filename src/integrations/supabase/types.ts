@@ -32,6 +32,36 @@ export type Database = {
         }
         Relationships: []
       }
+      consent_logs: {
+        Row: {
+          action: string
+          consent_version: string
+          created_at: string
+          id: string
+          purpose: string
+          source: string
+          subject_hash: string
+        }
+        Insert: {
+          action: string
+          consent_version: string
+          created_at?: string
+          id?: string
+          purpose: string
+          source: string
+          subject_hash: string
+        }
+        Update: {
+          action?: string
+          consent_version?: string
+          created_at?: string
+          id?: string
+          purpose?: string
+          source?: string
+          subject_hash?: string
+        }
+        Relationships: []
+      }
       contact_messages: {
         Row: {
           created_at: string
@@ -56,6 +86,39 @@ export type Database = {
           is_read?: boolean
           message?: string
           name?: string
+        }
+        Relationships: []
+      }
+      privacy_requests: {
+        Row: {
+          created_at: string
+          details: string
+          email: string
+          full_name: string
+          id: string
+          request_type: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          details: string
+          email: string
+          full_name: string
+          id?: string
+          request_type: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          details?: string
+          email?: string
+          full_name?: string
+          id?: string
+          request_type?: string
+          status?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -95,11 +158,37 @@ export type Database = {
         }
         Relationships: []
       }
+      public_submission_rate_events: {
+        Row: {
+          id: string
+          identifier_hash: string
+          submitted_at: string
+        }
+        Insert: {
+          id?: string
+          identifier_hash: string
+          submitted_at?: string
+        }
+        Update: {
+          id?: string
+          identifier_hash?: string
+          submitted_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      consume_public_submission_rate_limit: {
+        Args: {
+          p_current_hash: string
+          p_lock_hash: string
+          p_previous_hash: string
+        }
+        Returns: boolean
+      }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
